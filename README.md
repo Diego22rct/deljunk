@@ -34,6 +34,26 @@
 
 ## 🚀 Installation
 
+### Prebuilt Binaries (GitHub Releases)
+
+Download the archive for your platform from the [GitHub Releases](https://github.com/Diego22rct/devclean/releases) page, extract it, and place the `devclean` (or `devclean.exe`) binary on your `PATH`.
+
+### Cargo Binstall / Cargo
+
+Install a prebuilt binary directly with [`cargo-binstall`](https://github.com/cargo-bins/cargo-binstall):
+
+```bash
+cargo binstall devclean
+```
+
+Or install from Git via Cargo:
+
+```bash
+cargo install --git https://github.com/Diego22rct/devclean.git
+```
+
+### Build from Source
+
 Ensure you have Rust and Cargo installed:
 
 ```bash
@@ -41,8 +61,6 @@ git clone https://github.com/Diego22rct/devclean.git
 cd devclean
 cargo install --path .
 ```
-
-`devclean.exe` will be available directly in your terminal.
 
 ---
 
