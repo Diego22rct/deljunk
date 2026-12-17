@@ -1,0 +1,41 @@
+{
+  "name": "devclean",
+  "version": "0.1.1",
+  "description": "Fast, multi-ecosystem project artifact cleaner TUI",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Diego22rct/devclean.git"
+  },
+  "homepage": "https://github.com/Diego22rct/devclean#readme",
+  "bugs": {
+    "url": "https://github.com/Diego22rct/devclean/issues"
+  },
+  "keywords": [
+    "cli",
+    "tui",
+    "cleanup",
+    "disk-usage",
+    "developer-tools",
+    "rust"
+  ],
+  "bin": {
+    "devclean": "bin/devclean.js"
+  },
+  "files": [
+    "bin/",
+    "platforms.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "optionalDependencies": {
+    "devclean-win32-x64": "0.1.1",
+    "devclean-linux-x64": "0.1.1",
+    "devclean-linux-arm64": "0.1.1",
+    "devclean-darwin-x64": "0.1.1",
+    "devclean-darwin-arm64": "0.1.1"
+  }
+}

@@ -34,6 +34,26 @@
 
 ## 🚀 Installation
 
+### Quick Run (npx)
+
+Run directly without installing Rust or downloading binaries manually (requires Node.js 18+):
+
+```bash
+npx devclean
+```
+
+Or scan a specific directory:
+
+```bash
+npx devclean C:\Dev
+```
+
+Or install globally:
+
+```bash
+npm install -g devclean
+```
+
 ### Prebuilt Binaries (GitHub Releases)
 
 Download the archive for your platform from the [GitHub Releases](https://github.com/Diego22rct/devclean/releases) page, extract it, and place the `devclean` (or `devclean.exe`) binary on your `PATH`.
