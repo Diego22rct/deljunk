@@ -1,6 +1,6 @@
 {
   "name": "deljunk",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Fast, multi-ecosystem project artifact cleaner TUI",
   "license": "MIT",
   "repository": {
@@ -32,10 +32,10 @@
     "node": ">=18"
   },
   "optionalDependencies": {
-    "@diego22rct/deljunk-win32-x64": "0.1.1",
-    "@diego22rct/deljunk-linux-x64": "0.1.1",
-    "@diego22rct/deljunk-linux-arm64": "0.1.1",
-    "@diego22rct/deljunk-darwin-x64": "0.1.1",
-    "@diego22rct/deljunk-darwin-arm64": "0.1.1"
+    "@diego22rct/deljunk-win32-x64": "0.1.2",
+    "@diego22rct/deljunk-linux-x64": "0.1.2",
+    "@diego22rct/deljunk-linux-arm64": "0.1.2",
+    "@diego22rct/deljunk-darwin-x64": "0.1.2",
+    "@diego22rct/deljunk-darwin-arm64": "0.1.2"
   }
 }
