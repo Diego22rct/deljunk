@@ -39,19 +39,19 @@
 Run directly without installing Rust or downloading binaries manually (requires Node.js 18+):
 
 ```bash
-npx devclean
+npx deljunk
 ```
 
 Or scan a specific directory:
 
 ```bash
-npx devclean C:\Dev
+npx deljunk C:\Dev
 ```
 
 Or install globally:
 
 ```bash
-npm install -g devclean
+npm install -g deljunk
 ```
 
 ### Prebuilt Binaries (GitHub Releases)

@@ -141,10 +141,6 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "$NODE_AUTH_TOKEN" ]; then
-            echo "::notice::NPM_TOKEN secret is not set; skipping npm publish."
-            exit 0
-          fi
-          for pkg in devclean-win32-x64 devclean-linux-x64 devclean-linux-arm64 devclean-darwin-x64 devclean-darwin-arm64 devclean; do
+          for pkg in @diego22rct/deljunk-win32-x64 @diego22rct/deljunk-linux-x64 @diego22rct/deljunk-linux-arm64 @diego22rct/deljunk-darwin-x64 @diego22rct/deljunk-darwin-arm64 deljunk; do
             npm publish "dist/npm/$pkg" --access public --provenance
           done

@@ -29,7 +29,7 @@ function parseArgs(argv) {
 }
 
 function resolveBinary(entry, opts) {
-  if (entry.pkg === "devclean-win32-x64" && opts.localWin32) {
+  if (entry.os === "win32" && entry.cpu === "x64" && opts.localWin32) {
     if (!fs.existsSync(opts.localWin32)) {
       throw new Error(`Local win32 binary not found: ${opts.localWin32}`);
     }
@@ -91,12 +91,12 @@ for (const entry of platforms) {
   fs.copyFileSync(licenseSrc, path.join(pkgDir, "LICENSE"));
   fs.writeFileSync(
     path.join(pkgDir, "README.md"),
-    `# ${entry.pkg}\n\nPlatform-specific binary for [devclean](https://www.npmjs.com/package/devclean). Install \`devclean\` instead.\n`
+    `# ${entry.pkg}\n\nPlatform-specific binary for [${basePkg.name}](https://www.npmjs.com/package/${basePkg.name}). Install \`${basePkg.name}\` instead.\n`
   );
   console.log(`Prepared ${entry.pkg}@${version} -> ${pkgDir}`);
 }
 
-const mainDir = path.join(opts.out, "devclean");
+const mainDir = path.join(opts.out, basePkg.name);
 fs.mkdirSync(path.join(mainDir, "bin"), { recursive: true });
 fs.copyFileSync(path.join(npmSrcDir, "bin/devclean.js"), path.join(mainDir, "bin/devclean.js"));
 fs.chmodSync(path.join(mainDir, "bin/devclean.js"), 0o755);
@@ -110,4 +110,4 @@ const syncedPkg = {
   optionalDependencies: Object.fromEntries(platforms.map((p) => [p.pkg, version])),
 };
 fs.writeFileSync(path.join(mainDir, "package.json"), JSON.stringify(syncedPkg, null, 2) + "\n");
-console.log(`Prepared devclean@${version} -> ${mainDir}`);
+console.log(`Prepared ${basePkg.name}@${version} -> ${mainDir}`);

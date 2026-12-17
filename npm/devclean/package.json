@@ -1,5 +1,5 @@
 {
-  "name": "devclean",
+  "name": "deljunk",
   "version": "0.1.1",
   "description": "Fast, multi-ecosystem project artifact cleaner TUI",
   "license": "MIT",
@@ -20,6 +20,7 @@
     "rust"
   ],
   "bin": {
+    "deljunk": "bin/devclean.js",
     "devclean": "bin/devclean.js"
   },
   "files": [
@@ -32,10 +33,10 @@
     "node": ">=18"
   },
   "optionalDependencies": {
-    "devclean-win32-x64": "0.1.1",
-    "devclean-linux-x64": "0.1.1",
-    "devclean-linux-arm64": "0.1.1",
-    "devclean-darwin-x64": "0.1.1",
-    "devclean-darwin-arm64": "0.1.1"
+    "@diego22rct/deljunk-win32-x64": "0.1.1",
+    "@diego22rct/deljunk-linux-x64": "0.1.1",
+    "@diego22rct/deljunk-linux-arm64": "0.1.1",
+    "@diego22rct/deljunk-darwin-x64": "0.1.1",
+    "@diego22rct/deljunk-darwin-arm64": "0.1.1"
   }
 }
