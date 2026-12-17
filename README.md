@@ -56,7 +56,7 @@ npm install -g deljunk
 
 ### Prebuilt Binaries (GitHub Releases)
 
-Download the archive for your platform from the [GitHub Releases](https://github.com/Diego22rct/devclean/releases) page, extract it, and place the `deljunk` (or `deljunk.exe`) binary on your `PATH`.
+Download the archive for your platform from the [GitHub Releases](https://github.com/Diego22rct/deljunk/releases) page, extract it, and place the `deljunk` (or `deljunk.exe`) binary on your `PATH`.
 
 ### Cargo Binstall / Cargo
 
@@ -69,7 +69,7 @@ cargo binstall deljunk
 Or install from Git via Cargo:
 
 ```bash
-cargo install --git https://github.com/Diego22rct/devclean.git
+cargo install --git https://github.com/Diego22rct/deljunk.git
 ```
 
 ### Build from Source
@@ -77,8 +77,8 @@ cargo install --git https://github.com/Diego22rct/devclean.git
 Ensure you have Rust and Cargo installed:
 
 ```bash
-git clone https://github.com/Diego22rct/devclean.git
-cd devclean
+git clone https://github.com/Diego22rct/deljunk.git
+cd deljunk
 cargo install --path .
 ```
 

@@ -5,11 +5,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Diego22rct/devclean.git"
+    "url": "git+https://github.com/Diego22rct/deljunk.git"
   },
-  "homepage": "https://github.com/Diego22rct/devclean#readme",
+  "homepage": "https://github.com/Diego22rct/deljunk#readme",
   "bugs": {
-    "url": "https://github.com/Diego22rct/devclean/issues"
+    "url": "https://github.com/Diego22rct/deljunk/issues"
   },
   "keywords": [
     "cli",

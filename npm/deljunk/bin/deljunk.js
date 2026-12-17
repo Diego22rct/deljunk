@@ -11,7 +11,7 @@ if (!entry) {
   const supported = platforms.map((p) => `${p.os}-${p.cpu}`).join(", ");
   console.error(
     `deljunk: unsupported platform "${key}". Supported platforms: ${supported}.\n` +
-      "You can build from source with Cargo: cargo install --git https://github.com/Diego22rct/devclean.git"
+      "You can build from source with Cargo: cargo install --git https://github.com/Diego22rct/deljunk.git"
   );
   process.exit(1);
 }
@@ -23,7 +23,7 @@ try {
   console.error(
     `deljunk: missing optional dependency "${entry.pkg}" for ${key}.\n` +
       "Try reinstalling without --omit=optional, or download a prebuilt binary from:\n" +
-      "https://github.com/Diego22rct/devclean/releases"
+      "https://github.com/Diego22rct/deljunk/releases"
   );
   process.exit(1);
 }
