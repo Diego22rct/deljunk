@@ -1,10 +1,10 @@
 use std::fs::{create_dir_all, write};
 use std::path::PathBuf;
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use devclean::app::{format_bytes, App, ModalState, SortMode};
-use devclean::ecosystem::Ecosystem;
-use devclean::scanner::DiscoveredArtifact;
-use devclean::sizer::SizeResult;
+use deljunk::app::{format_bytes, App, ModalState, SortMode};
+use deljunk::ecosystem::Ecosystem;
+use deljunk::scanner::DiscoveredArtifact;
+use deljunk::sizer::SizeResult;
 use tempfile::tempdir;
 
 #[test]
@@ -679,8 +679,8 @@ fn test_deletion_with_partial_failure() {
 
 #[test]
 fn test_asynchronous_deletion_progress_streaming() {
-    use devclean::app::DeletionProgress;
-    use devclean::deleter::DeletionResult;
+    use deljunk::app::DeletionProgress;
+    use deljunk::deleter::DeletionResult;
 
     let tmp = tempdir().unwrap();
     let folder1 = tmp.path().join("pkg1").join("target");

@@ -53,21 +53,21 @@ jobs:
         if: matrix.archive == 'zip'
         shell: pwsh
         run: |
-          $archive = "devclean-${{ github.ref_name }}-${{ matrix.target }}.zip"
-          Compress-Archive -Path "target/${{ matrix.target }}/release/devclean.exe", "README.md", "LICENSE" -DestinationPath $archive
+          $archive = "deljunk-${{ github.ref_name }}-${{ matrix.target }}.zip"
+          Compress-Archive -Path "target/${{ matrix.target }}/release/deljunk.exe", "README.md", "LICENSE" -DestinationPath $archive
 
       - name: Package archive (Unix)
         if: matrix.archive == 'tar.gz'
         shell: bash
         run: |
-          archive="devclean-${{ github.ref_name }}-${{ matrix.target }}.tar.gz"
-          tar -czf "$archive" -C "target/${{ matrix.target }}/release" devclean -C "${{ github.workspace }}" README.md LICENSE
+          archive="deljunk-${{ github.ref_name }}-${{ matrix.target }}.tar.gz"
+          tar -czf "$archive" -C "target/${{ matrix.target }}/release" deljunk -C "${{ github.workspace }}" README.md LICENSE
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: devclean-${{ matrix.target }}
-          path: devclean-${{ github.ref_name }}-${{ matrix.target }}.${{ matrix.archive }}
+          name: deljunk-${{ matrix.target }}
+          path: deljunk-${{ github.ref_name }}-${{ matrix.target }}.${{ matrix.archive }}
 
   release:
     name: Publish GitHub Release
@@ -106,7 +106,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
 
       - name: Download build artifacts
@@ -122,14 +122,14 @@ jobs:
             const fs = require("fs");
             const { execFileSync } = require("child_process");
             const tag = process.env.GITHUB_REF_NAME;
-            for (const p of JSON.parse(fs.readFileSync("npm/devclean/platforms.json", "utf8"))) {
+            for (const p of JSON.parse(fs.readFileSync("npm/deljunk/platforms.json", "utf8"))) {
               const outDir = `npm-artifacts/${p.target}`;
               fs.mkdirSync(outDir, { recursive: true });
-              const archive = `release-archives/devclean-${tag}-${p.target}.${p.archive}`;
+              const archive = `release-archives/deljunk-${tag}-${p.target}.${p.archive}`;
               if (p.archive === "zip") {
-                execFileSync("unzip", ["-jo", archive, "devclean.exe", "-d", outDir], { stdio: "inherit" });
+                execFileSync("unzip", ["-jo", archive, "deljunk.exe", "-d", outDir], { stdio: "inherit" });
               } else {
-                execFileSync("tar", ["-xzf", archive, "-C", outDir, "devclean"], { stdio: "inherit" });
+                execFileSync("tar", ["-xzf", archive, "-C", outDir, "deljunk"], { stdio: "inherit" });
               }
             }
           '
@@ -138,8 +138,6 @@ jobs:
         run: node npm/scripts/prepare-packages.mjs --version "${GITHUB_REF_NAME#v}" --artifacts npm-artifacts --out dist/npm
 
       - name: Publish to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           for pkg in @diego22rct/deljunk-win32-x64 @diego22rct/deljunk-linux-x64 @diego22rct/deljunk-linux-arm64 @diego22rct/deljunk-darwin-x64 @diego22rct/deljunk-darwin-arm64 deljunk; do
             npm publish "dist/npm/$pkg" --access public --provenance

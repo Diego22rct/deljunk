@@ -10,15 +10,15 @@ use crossterm::terminal::{
 use ratatui::backend::CrosstermBackend;
 use ratatui::Terminal;
 
-use devclean::app::App;
-use devclean::scanner;
-use devclean::sizer;
-use devclean::ui;
+use deljunk::app::App;
+use deljunk::scanner;
+use deljunk::sizer;
+use deljunk::ui;
 
 /// Fast, multi-ecosystem project artifact cleaner TUI
 #[derive(Parser, Debug)]
 #[command(
-    name = "devclean",
+    name = "deljunk",
     version,
     about = "Fast, multi-ecosystem project artifact cleaner TUI"
 )]
@@ -92,9 +92,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Channels and background worker for asynchronous deletion
     let (deleter_task_tx, deleter_task_rx) =
-        crossbeam_channel::unbounded::<Vec<devclean::app::DeletionTask>>();
+        crossbeam_channel::unbounded::<Vec<deljunk::app::DeletionTask>>();
     let (deleter_res_tx, deleter_res_rx) =
-        crossbeam_channel::unbounded::<devclean::app::DeletionProgress>();
+        crossbeam_channel::unbounded::<deljunk::app::DeletionProgress>();
 
     let _deleter_handle = std::thread::Builder::new()
         .name("deleter".to_string())
@@ -104,16 +104,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 for (idx, task) in tasks.into_iter().enumerate() {
                     let targets: Vec<&std::path::Path> =
                         task.target_paths.iter().map(|p| p.as_path()).collect();
-                    let res = devclean::deleter::delete_paths(
+                    let res = deljunk::deleter::delete_paths(
                         &targets,
                         task.reported_bytes,
                         task.dry_run,
                     );
                     let freed_bytes = match &res {
-                        devclean::deleter::DeletionResult::Success { freed_bytes } => *freed_bytes,
-                        devclean::deleter::DeletionResult::Failed { .. } => 0,
+                        deljunk::deleter::DeletionResult::Success { freed_bytes } => *freed_bytes,
+                        deljunk::deleter::DeletionResult::Failed { .. } => 0,
                     };
-                    let progress = devclean::app::DeletionProgress {
+                    let progress = deljunk::app::DeletionProgress {
                         completed: idx + 1,
                         total,
                         freed_bytes,

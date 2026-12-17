@@ -1,8 +1,8 @@
-use devclean::app::{App, ModalState};
-use devclean::ecosystem::Ecosystem;
-use devclean::scanner::DiscoveredArtifact;
-use devclean::sizer::SizeResult;
-use devclean::ui::{format_bytes, render};
+use deljunk::app::{App, ModalState};
+use deljunk::ecosystem::Ecosystem;
+use deljunk::scanner::DiscoveredArtifact;
+use deljunk::sizer::SizeResult;
+use deljunk::ui::{format_bytes, render};
 use ratatui::backend::TestBackend;
 use ratatui::Terminal;
 use std::path::PathBuf;
@@ -32,7 +32,7 @@ fn test_render_empty_app() {
     let content = format!("{:?}", buffer);
 
     // Verify header contains title, dry-run badge, and root
-    assert!(content.contains("devclean"));
+    assert!(content.contains("deljunk"));
     assert!(content.contains("SIMULATION / DRY-RUN") || content.contains("DRY-RUN"));
 }
 

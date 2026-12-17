@@ -1,12 +1,12 @@
 use std::fs::{create_dir_all, write};
 use tempfile::tempdir;
 
-use devclean::sizer::{
+use deljunk::sizer::{
     calculate_dir_size, calculate_paths_size, spawn_artifact_sizer_workers, spawn_sizer_workers,
     SizeResult,
 };
-use devclean::scanner::DiscoveredArtifact;
-use devclean::ecosystem::Ecosystem;
+use deljunk::scanner::DiscoveredArtifact;
+use deljunk::ecosystem::Ecosystem;
 
 #[test]
 fn test_calculate_dir_size_with_files() {

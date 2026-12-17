@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
-const npmSrcDir = path.join(repoRoot, "npm/devclean");
+const npmSrcDir = path.join(repoRoot, "npm/deljunk");
 const platformsPath = path.join(npmSrcDir, "platforms.json");
 const basePkgPath = path.join(npmSrcDir, "package.json");
 
@@ -79,7 +79,7 @@ for (const entry of platforms) {
   const pkgJson = {
     name: entry.pkg,
     version,
-    description: `Platform binary (${entry.os}-${entry.cpu}) for devclean`,
+    description: `Platform binary (${entry.os}-${entry.cpu}) for deljunk`,
     license: basePkg.license,
     repository: basePkg.repository,
     os: [entry.os],
@@ -98,8 +98,8 @@ for (const entry of platforms) {
 
 const mainDir = path.join(opts.out, basePkg.name);
 fs.mkdirSync(path.join(mainDir, "bin"), { recursive: true });
-fs.copyFileSync(path.join(npmSrcDir, "bin/devclean.js"), path.join(mainDir, "bin/devclean.js"));
-fs.chmodSync(path.join(mainDir, "bin/devclean.js"), 0o755);
+fs.copyFileSync(path.join(npmSrcDir, "bin/deljunk.js"), path.join(mainDir, "bin/deljunk.js"));
+fs.chmodSync(path.join(mainDir, "bin/deljunk.js"), 0o755);
 fs.copyFileSync(platformsPath, path.join(mainDir, "platforms.json"));
 fs.copyFileSync(readmeSrc, path.join(mainDir, "README.md"));
 fs.copyFileSync(licenseSrc, path.join(mainDir, "LICENSE"));

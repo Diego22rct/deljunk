@@ -1,5 +1,5 @@
-use devclean::ecosystem::Ecosystem;
-use devclean::scanner::{scan_directory, scan_directory_sync, DiscoveredArtifact};
+use deljunk::ecosystem::Ecosystem;
+use deljunk::scanner::{scan_directory, scan_directory_sync, DiscoveredArtifact};
 use std::fs::{create_dir_all, File};
 use tempfile::tempdir;
 
@@ -197,7 +197,7 @@ fn test_scanner_streaming_channel() {
 
 #[test]
 fn test_scanner_non_existent_root_does_not_panic() {
-    let non_existent = std::path::PathBuf::from("C:/devclean_fake_non_existent_test_path_12345");
+    let non_existent = std::path::PathBuf::from("C:/deljunk_fake_non_existent_test_path_12345");
     let artifacts = scan_directory_sync(&non_existent);
     assert!(artifacts.is_empty());
 }

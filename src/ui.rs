@@ -82,7 +82,7 @@ pub fn render(frame: &mut Frame, app: &App) {
 
     let title_line = Line::from(vec![
         Span::styled(
-            " devclean ",
+            " deljunk ",
             Style::default()
                 .fg(Color::Cyan)
                 .add_modifier(Modifier::BOLD),

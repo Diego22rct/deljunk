@@ -1,8 +1,8 @@
-# 🧹 devclean
+# 🧹 deljunk
 
 > Fast, interactive, multi-ecosystem developer artifact and cache cleaner written in Rust.
 
-`devclean` traverses your workspaces at native I/O speeds on Windows, Linux, and macOS, detects regenerable build outputs, dependency directories, and cache folders across **Node.js**, **Flutter / Dart**, **Rust / Cargo**, **.NET / C#**, and **Python**, calculates folder sizes in the background without UI stutter, and lets you safely purge them via an interactive Terminal UI (TUI).
+`deljunk` traverses your workspaces at native I/O speeds on Windows, Linux, and macOS, detects regenerable build outputs, dependency directories, and cache folders across **Node.js**, **Flutter / Dart**, **Rust / Cargo**, **.NET / C#**, and **Python**, calculates folder sizes in the background without UI stutter, and lets you safely purge them via an interactive Terminal UI (TUI).
 
 ---
 
@@ -56,14 +56,14 @@ npm install -g deljunk
 
 ### Prebuilt Binaries (GitHub Releases)
 
-Download the archive for your platform from the [GitHub Releases](https://github.com/Diego22rct/devclean/releases) page, extract it, and place the `devclean` (or `devclean.exe`) binary on your `PATH`.
+Download the archive for your platform from the [GitHub Releases](https://github.com/Diego22rct/devclean/releases) page, extract it, and place the `deljunk` (or `deljunk.exe`) binary on your `PATH`.
 
 ### Cargo Binstall / Cargo
 
 Install a prebuilt binary directly with [`cargo-binstall`](https://github.com/cargo-bins/cargo-binstall):
 
 ```bash
-cargo binstall devclean
+cargo binstall deljunk
 ```
 
 Or install from Git via Cargo:
@@ -89,18 +89,18 @@ cargo install --path .
 ### Interactive Clean
 Scan the current directory:
 ```bash
-devclean
+deljunk
 ```
 
 Scan a specific workspace or folder:
 ```bash
-devclean C:\Dev
+deljunk C:\Dev
 ```
 
 ### Simulation / Dry-Run Mode
 Simulate scanning and deletion without touching disk:
 ```bash
-devclean --dry-run
+deljunk --dry-run
 ```
 
 ---

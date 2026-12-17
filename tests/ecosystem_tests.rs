@@ -1,4 +1,4 @@
-use devclean::ecosystem::{
+use deljunk::ecosystem::{
     detect_ecosystem, is_candidate_name, validate_dotnet_bin_obj, Ecosystem, ARTIFACT_RULES,
 };
 use std::fs::{create_dir_all, File};

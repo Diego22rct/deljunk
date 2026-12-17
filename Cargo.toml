@@ -1,8 +1,8 @@
 [package]
-name = "devclean"
+name = "deljunk"
 version = "0.1.1"
 edition = "2021"
-authors = ["devclean contributors"]
+authors = ["deljunk contributors"]
 description = "Fast, multi-ecosystem project artifact cleaner TUI"
 license = "MIT"
 repository = "https://github.com/Diego22rct/devclean"

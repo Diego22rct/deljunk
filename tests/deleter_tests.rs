@@ -1,6 +1,6 @@
-use devclean::deleter::{delete_artifact, delete_artifact_path, delete_paths, DeletionResult};
-use devclean::ecosystem::Ecosystem;
-use devclean::scanner::DiscoveredArtifact;
+use deljunk::deleter::{delete_artifact, delete_artifact_path, delete_paths, DeletionResult};
+use deljunk::ecosystem::Ecosystem;
+use deljunk::scanner::DiscoveredArtifact;
 use std::fs::{create_dir_all, write};
 use tempfile::tempdir;
 
